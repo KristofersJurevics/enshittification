@@ -16,6 +16,7 @@ export const GET = () => {
     .slice(0, limit);
   const items = entries.map((entry) => {
     const sources = entry.sources
+      .filter(({ url }, index, all) => all.findIndex((other) => other.url === url) === index)
       .map(({ url, publisher }) => `<li><a href="${escape(url)}">${escape(publisher)}</a></li>`)
       .join('');
     const content = `<p>${escape(entry.what_changed)}</p><p>${escape(entry.user_impact)}</p><ul>${sources}</ul>`;
