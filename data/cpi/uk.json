@@ -4,7 +4,7 @@
   "name": "CPI index, all items, 2015=100",
   "source": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7bt/mm23",
   "licence": "Open Government Licence v3.0, Office for National Statistics",
-  "updated": "2026-12-15",
+  "updated": "2026-12-18",
   "monthly": {
     "2005-01": 77,
     "2005-02": 77.2,
@@ -267,6 +267,7 @@
     "2026-07": 142.9,
     "2026-08": 143.6,
     "2026-09": 144.1,
-    "2026-10": 144.9
+    "2026-10": 144.9,
+    "2026-11": 144.5
   }
 }
