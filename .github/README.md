@@ -1,13 +1,14 @@
 <h1 align="center">The Enshittification Index</h1>
 <p align="center">
-<i>Every price rise, new ad format, paywall and API lockdown at the big services, dated and sourced</i>
+<i>Tracking every price rise, new ad format, paywall and API lockdown that big services imposes upon us</i>
 <br />
 <b>🌐 <a href="https://enshittification.peng.ly/">enshittification.peng.ly</a></b><br />
 </p>
 
 <p align="center">
-<a href="https://enshittification.peng.ly/"><img src="screenshot.png" width="540" alt="The home page, with the days since big tech last made something worse, the longest streak in five years, and the worst changes lately" /></a>
-<a href="https://enshittification.peng.ly/"><img src="screenshot-phone.png" width="246" alt="The same page on a phone" /></a>
+<a href="https://news.ycombinator.com/item?id=50950460">
+<img width="200" src="https://hackerbadge.vercel.app/api?id=50950460?" />
+</a>
 </p>
 
 <details>
@@ -20,6 +21,16 @@
 - [Development](#development)
 - [Credits](#credits)
 
+</details>
+
+<details>
+  <summary>Screenshot</summary>
+  
+  <p align="center">
+  <a href="https://enshittification.peng.ly/"><img src="screenshot.png" width="540" alt="The home page, with the days since big tech last made something worse, the longest streak in five years, and the worst changes lately" /></a>
+  <a href="https://enshittification.peng.ly/"><img src="screenshot-phone.png" width="246" alt="The same page on a phone" /></a>
+  </p>
+  
 </details>
 
 ## About
