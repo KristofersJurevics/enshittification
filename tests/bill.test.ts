@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { bar, fromQuery, sections, toQuery, totals, type Plan } from '#lib/bill.ts';
+import { bar, billComparison, fromQuery, sections, toQuery, totals, type Plan } from '#lib/bill.ts';
 
 const plan = (key: string, now: number, then: Plan['then'], extra: Partial<Plan> = {}): Plan => ({
   key,
@@ -54,6 +54,15 @@ describe('bill', () => {
     const sums = totals([flix, zed, acme], 2020);
     expect(sums.fresh).toEqual([zed]);
     expect(sums).toMatchObject({ now: 340, then: 210, rise: 130, beyond: 340 - 264, all: 400 });
+  });
+
+  it('reports the same cost for a zero or sub-dollar rounded difference', () => {
+    const unchanged = plan('acme/steady', 100, { 2020: { price: 100 } }, { billing: 'year' });
+    expect(billComparison(totals([unchanged], 2020).rise)).toBe('same');
+    expect(billComparison(0.49)).toBe('same');
+    expect(billComparison(-0.49)).toBe('same');
+    expect(billComparison(0.5)).toBe('more');
+    expect(billComparison(-0.5)).toBe('less');
   });
 
   it('splits a bar into the old price, inflation and the rise beyond it', () => {

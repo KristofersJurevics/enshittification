@@ -65,6 +65,9 @@ export const whole = (amount: number, currency: string) =>
 export const signed = (amount: number, currency: string) =>
   `${amount < 0 ? '−' : '+'}${whole(amount, currency)}`;
 
+export const billComparison = (rise: number): 'same' | 'less' | 'more' =>
+  Math.round(Math.abs(rise)) === 0 ? 'same' : rise < 0 ? 'less' : 'more';
+
 export const usualYear = yearOf(baseline);
 
 export const startYear = (years: number[]) =>

@@ -1,13 +1,18 @@
 <script lang="ts">
-  import { signed, whole, type Totals } from '#lib/bill.ts';
+  import { billComparison, signed, whole, type Totals } from '#lib/bill.ts';
 
   let { sums, year, currency }: { sums: Totals; year: number; currency: string } = $props();
+  const comparison = $derived(billComparison(sums.rise));
 </script>
 
 <a class="bill-dock" href="#result">
   {#if sums.known.length}
-    <b>{signed(sums.rise, currency)}</b>
-    <span>a year {sums.rise < 0 ? 'less' : 'more'} than in {year}</span>
+    {#if comparison === 'same'}
+      <b>Same as in {year}</b>
+    {:else}
+      <b>{signed(sums.rise, currency)}</b>
+      <span>a year {comparison} than in {year}</span>
+    {/if}
     {#if Math.round(sums.beyond) > 0}
       <small><i>{whole(sums.beyond, currency)}</i> beyond inflation</small>
     {/if}

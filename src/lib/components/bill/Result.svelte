@@ -2,7 +2,15 @@
   import Logo from '#lib/components/Logo.svelte';
   import { formatDate } from '#lib/dates.ts';
   import { planVariant } from '#lib/prices.ts';
-  import { cash, signed, whole, yearly, type Plan, type Totals } from '#lib/bill.ts';
+  import {
+    billComparison,
+    cash,
+    signed,
+    whole,
+    yearly,
+    type Plan,
+    type Totals
+  } from '#lib/bill.ts';
   import Bars from './Bars.svelte';
 
   let {
@@ -14,6 +22,7 @@
   }: { chosen: Plan[]; sums: Totals; year: number; currency: string; cpiTo: string } = $props();
 
   const beyond = $derived(Math.round(sums.beyond));
+  const comparison = $derived(billComparison(sums.rise));
 </script>
 
 <aside class="result" id="result" aria-labelledby="result-head">
@@ -23,8 +32,12 @@
       <p class="empty">Nothing ticked. Lucky you.</p>
     {:else if sums.known.length}
       <p class="headline">
-        <b>{signed(sums.rise, currency)}</b>
-        <span>a year {sums.rise < 0 ? 'less' : 'more'} than in {year}</span>
+        {#if comparison === 'same'}
+          <b>Same as in {year}</b>
+        {:else}
+          <b>{signed(sums.rise, currency)}</b>
+          <span>a year {comparison} than in {year}</span>
+        {/if}
       </p>
       <p class={['beyond', { under: beyond <= 0 }]}>
         {#if beyond > 0}
@@ -39,7 +52,7 @@
     {:else}
       <p class="headline">
         <b>{whole(sums.all, currency)}</b>
-        <span>a year, none of it around in {year}</span>
+        <span>a year, none of it out by 1 January {year}</span>
       </p>
     {/if}
   </div>
@@ -48,7 +61,7 @@
   {/if}
   {#if sums.fresh.length}
     <section class="fresh" aria-labelledby="fresh-head">
-      <h3 id="fresh-head">Didn't exist in {year}</h3>
+      <h3 id="fresh-head">Not out yet on 1 January {year}</h3>
       <ul>
         {#each sums.fresh as plan (plan.key)}
           <li>
@@ -67,7 +80,8 @@
     <p class="all"><span>All in, now</span> <b>{cash(sums.all, currency)} a year</b></p>
   {/if}
   <p class="note">
-    US prices exclude sales tax, UK prices include VAT. Monthly plans count 12 times. Inflation to
+    US prices exclude sales tax, UK prices include VAT. Monthly plans count 12 times. Comparison
+    prices are from 1 January {year}. Inflation to
     {formatDate(cpiTo)}.
   </p>
 </aside>
